@@ -1,0 +1,20 @@
+{% extends "corpus/base.html" %}
+{% block title %}Korpus tahlillari — Ğafur Ğulom korpusi{% endblock %}
+{% block content %}
+<h1 class="page-title">Korpus tahlillari</h1>
+<div class="mini-stats">
+  <div><b>{{ work_count }}</b><span>asar</span></div>
+  <div><b>{{ total_tokens }}</b><span>token</span></div>
+  <div><b>{{ unique_forms }}</b><span>so‘z shakli</span></div>
+  <div><b>{{ lemma_count }}</b><span>aniqlangan lemma</span></div>
+</div>
+<section class="card"><h2>Eng ko‘p uchraydigan shakllar</h2>
+  <table><tr><th>So‘z shakli</th><th>Uchrash soni</th></tr>
+  {% for row in top_words %}<tr><td>{{ row.form }}</td><td>{{ row.count }}</td></tr>{% empty %}<tr><td colspan="2">Tokenlar topilmadi.</td></tr>{% endfor %}</table>
+</section>
+<section class="card"><h2>So‘z turkumlari</h2>
+  <table><tr><th>Turkum</th><th>Tokenlar</th></tr>
+  {% for row in pos_stats %}<tr><td>{{ row.lemma__pos|default:"Aniqlanmagan" }}</td><td>{{ row.count }}</td></tr>{% empty %}<tr><td colspan="2">Tahlil ma’lumoti hozircha yo‘q.</td></tr>{% endfor %}</table>
+</section>
+<p>JSON API: <a href="{% url 'api_analytics' %}">/api/analytics/</a></p>
+{% endblock %}

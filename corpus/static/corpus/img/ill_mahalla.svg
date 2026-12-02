@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Mahalla darvozasi illyustratsiyasi">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ecae6"/><stop offset="1" stop-color="#fdf0d5"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#sk)"/>
+<circle cx="110" cy="90" r="38" fill="#ffe08a"/>
+<g fill="#ffffff" fill-opacity=".9"><ellipse cx="520" cy="80" rx="70" ry="20"/><ellipse cx="570" cy="68" rx="46" ry="18"/><ellipse cx="300" cy="130" rx="54" ry="14"/></g>
+<rect y="395" width="800" height="105" fill="#a98467"/>
+<!-- devor -->
+<rect x="0" y="250" width="800" height="150" fill="#c9a27a"/>
+<g stroke="#b08968" stroke-width="2"><line x1="0" y1="290" x2="800" y2="290"/><line x1="0" y1="330" x2="800" y2="330"/><line x1="0" y1="370" x2="800" y2="370"/></g>
+<rect x="0" y="240" width="800" height="14" fill="#a98467"/>
+<!-- darvoza -->
+<rect x="300" y="170" width="200" height="233" fill="#8d5524"/>
+<path d="M320 403 V250 Q320 200 400 200 Q480 200 480 250 V403 Z" fill="#5c3a1e"/>
+<line x1="400" y1="200" x2="400" y2="403" stroke="#3a2412" stroke-width="4"/>
+<g fill="#e9c46a"><circle cx="388" cy="320" r="6"/><circle cx="412" cy="320" r="6"/></g>
+<g stroke="#3a2412" stroke-width="2" fill="none"><path d="M335 380 V260 Q335 224 400 224 Q465 224 465 260 V380"/></g>
+<g fill="#2a9d8f"><rect x="290" y="160" width="220" height="14"/></g>
+<path d="M300 160 L400 110 L500 160 Z" fill="#2a9d8f"/>
+<!-- chinor -->
+<rect x="640" y="210" width="20" height="190" fill="#4a3320"/>
+<g fill="#40916c"><circle cx="650" cy="190" r="56"/><circle cx="610" cy="225" r="38"/><circle cx="695" cy="225" r="38"/></g>
+<!-- ko‘za va nonlar -->
+<g><path d="M160 395 q-30 -10 -22 -50 q4 -22 22 -22 q18 0 22 22 q8 40 -22 50 z" fill="#bc6c25"/><rect x="150" y="312" width="20" height="14" fill="#9c5a1c"/></g>
+<g><ellipse cx="240" cy="398" rx="30" ry="9" fill="#e9c46a"/><ellipse cx="240" cy="392" rx="30" ry="9" fill="#f4d58d"/></g>
+</svg>

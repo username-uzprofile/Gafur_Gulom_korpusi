@@ -1,0 +1,14 @@
+{% extends "corpus/base.html" %}
+{% block title %}Lemmalar — Ğafur Ğulom korpusi{% endblock %}
+{% block content %}
+<h1 class="page-title">Lemmalar</h1>
+<form class="filters" method="get">
+  <label style="flex:2">Qidiriş<input name="q" value="{{ request.GET.q }}"></label>
+  <button class="btn">Qidiriş</button>
+</form>
+<p class="line-note">Jami:Jami: <b>17410</b> ta lemma.</p>
+<table><tr><th>Söz</th><th>Turkum</th></tr>
+{% for l in page %}<tr><td>{{ l.word }}</td><td>{{ l.pos }}</td></tr>
+{% empty %}<tr><td colspan="2" class="empty">Heç narsa topilmadi.</td></tr>{% endfor %}</table>
+{% include "corpus/_pager.html" %}
+{% endblock %}

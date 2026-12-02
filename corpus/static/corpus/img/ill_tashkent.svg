@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Eski Toşkent illyustratsiyasi">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3557"/><stop offset=".55" stop-color="#e76f51"/><stop offset="1" stop-color="#f4d58d"/></linearGradient></defs>
+<rect width="800" height="500" fill="url(#sky)"/>
+<circle cx="620" cy="300" r="62" fill="#ffd98e" fill-opacity=".9"/>
+<g fill="#ffffff" fill-opacity=".85"><circle cx="90" cy="60" r="2"/><circle cx="210" cy="95" r="1.6"/><circle cx="330" cy="40" r="2"/><circle cx="470" cy="75" r="1.5"/><circle cx="560" cy="35" r="2"/><circle cx="720" cy="80" r="1.8"/><circle cx="150" cy="30" r="1.4"/></g>
+<rect y="400" width="800" height="100" fill="#7b5a3a"/>
+<rect y="400" width="800" height="8" fill="#5e432a"/>
+<!-- uylar -->
+<g fill="#b08968"><rect x="30" y="335" width="170" height="68"/><rect x="600" y="345" width="170" height="58"/></g>
+<g fill="#3a2a1c"><rect x="55" y="355" width="22" height="26"/><rect x="100" y="355" width="22" height="26"/><rect x="150" y="355" width="22" height="26"/><rect x="625" y="362" width="22" height="24"/><rect x="680" y="362" width="22" height="24"/><rect x="730" y="362" width="22" height="24"/></g>
+<!-- madrasa -->
+<rect x="250" y="255" width="300" height="148" fill="#c9a66b"/>
+<rect x="250" y="255" width="300" height="10" fill="#2a9d8f"/>
+<rect x="355" y="205" width="90" height="198" fill="#d8b97c"/>
+<path d="M380 403 V312 Q380 278 400 278 Q420 278 420 312 V403 Z" fill="#1d3557"/>
+<path d="M366 403 V308 Q366 262 400 262 Q434 262 434 308 V403 Z" fill="none" stroke="#2a9d8f" stroke-width="5"/>
+<path d="M338 215 Q400 105 462 215 Z" fill="#2a9d8f"/>
+<path d="M338 215 Q400 105 462 215" fill="none" stroke="#1f7a70" stroke-width="3"/>
+<line x1="400" y1="112" x2="400" y2="88" stroke="#ffd98e" stroke-width="3"/><circle cx="400" cy="85" r="5" fill="#ffd98e"/>
+<g fill="#c9a66b"><rect x="222" y="170" width="30" height="233"/><rect x="548" y="170" width="30" height="233"/></g>
+<g fill="#2a9d8f"><path d="M216 172 L237 128 L258 172 Z"/><path d="M542 172 L563 128 L584 172 Z"/></g>
+<g fill="#2a9d8f"><rect x="222" y="215" width="30" height="8"/><rect x="222" y="255" width="30" height="8"/><rect x="548" y="215" width="30" height="8"/><rect x="548" y="255" width="30" height="8"/></g>
+<g fill="#3a2a1c"><rect x="285" y="310" width="26" height="44" rx="13"/><rect x="335" y="310" width="0" height="0"/><rect x="489" y="310" width="26" height="44" rx="13"/></g>
+<!-- chinor daraxti -->
+<rect x="140" y="300" width="14" height="104" fill="#4a3320"/>
+<g fill="#2d6a4f"><circle cx="147" cy="285" r="38"/><circle cx="120" cy="305" r="28"/><circle cx="175" cy="308" r="28"/></g>
+<!-- quşlar -->
+<g fill="none" stroke="#1d3557" stroke-width="2" stroke-linecap="round"><path d="M500 120 q8 -9 16 0 q8 -9 16 0"/><path d="M560 160 q6 -7 12 0 q6 -7 12 0"/><path d="M200 150 q6 -7 12 0 q6 -7 12 0"/></g>
+</svg>

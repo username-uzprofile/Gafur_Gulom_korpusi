@@ -1,0 +1,33 @@
+{% extends "corpus/base.html" %}
+{% block title %}Izohlar — {{ work.title }}{% endblock %}
+{% block content %}
+<h1 class="page-title">«{{ work.title }}» — izoh va belgilashlar</h1>
+<p><a href="{{ work.get_absolute_url }}">Asarga qaytish</a>. Izoh va belgilashlarni faqat siz ko‘ra olasiz.</p>
+{% if error %}<p class="card">{{ error }}</p>{% endif %}
+<form class="card" method="post">{% csrf_token %}
+  <input type="hidden" name="action" value="annotation">
+  <label>Matndagi qator raqami (1–{{ line_count }})<input type="number" name="line" min="1" max="{{ line_count }}" required></label>
+  <label>Izoh<textarea name="body" maxlength="5000" rows="4" required></textarea></label>
+  <button class="btn" type="submit">Izohni saqlash</button>
+</form>
+<form class="card" method="post">{% csrf_token %}
+  <input type="hidden" name="action" value="highlight">
+  <label>Belgilamoqchi bo‘lgan qator (1–{{ line_count }})<input type="number" name="line" min="1" max="{{ line_count }}" required></label>
+  <label>Qisqa eslatma (ixtiyoriy)<input type="text" name="body" maxlength="500"></label>
+  <button class="btn" type="submit">Qatorni belgilash</button>
+</form>
+<h2>Mening izohlarim</h2>
+{% for row in rows %}
+<article class="card"><p><b>{{ work.title }}, {{ row.annotation.line }}-qator</b></p>
+  <blockquote>{{ row.excerpt }}</blockquote><p>{{ row.annotation.body }}</p>
+  <form method="post" action="{% url 'delete_annotation' row.annotation.pk %}">{% csrf_token %}<button class="btn light" type="submit">O‘chirish</button></form>
+</article>
+{% empty %}<p class="empty">Hozircha izoh qo‘shilmagan.</p>{% endfor %}
+<h2>Belgilangan qatorlar</h2>
+{% for row in highlights %}
+<article class="card"><p><b>{{ work.title }}, {{ row.highlight.line }}-qator</b></p>
+  <blockquote>{{ row.excerpt }}</blockquote>{% if row.highlight.note %}<p>{{ row.highlight.note }}</p>{% endif %}
+  <form method="post" action="{% url 'delete_highlight' row.highlight.pk %}">{% csrf_token %}<button class="btn light" type="submit">Belgini o‘chirish</button></form>
+</article>
+{% empty %}<p class="empty">Hozircha belgilangan qator yo‘q.</p>{% endfor %}
+{% endblock %}

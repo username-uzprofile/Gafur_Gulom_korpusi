@@ -1,0 +1,113 @@
+{% extends "corpus/base.html" %}{% load static corpus_extras %}
+{% block title %}{{ work.title }} — Ğafur Ğulom korpusi{% endblock %}
+{% block content %}
+<div class="work-hero">
+  <img class="wcover big" src="{% url 'work_cover' work.pk %}" alt="«{{ work.title }}» muqovasi">
+  <div>
+    <h1 style="margin:0 0 8px">{{ work.title }}</h1>
+    <p><span class="badge">{{ work.genre }}</span>{% if work.year %}<span class="year">{{ work.year }}</span>{% endif %}
+      <button class="btn light" onclick="document.getElementById('info').classList.add('show')">Asar haqida ma'lumot</button></p>
+    <div class="work-actions">
+      {% if request.user.is_authenticated %}
+        <form method="post" action="{% url 'favorite_toggle' work.pk %}" style="display:inline">{% csrf_token %}
+          <button class="btn light" type="submit">{% if is_favorite %}Saqlanganlardan olish{% else %}Saqlanganlarga qo‘shish{% endif %}</button>
+        </form>
+      {% else %}
+        <a class="btn light" href="{% url 'login' %}">Saqlash uchun kiring</a>
+      {% endif %}
+      <a class="btn light" href="{% url 'work_annotations' work.pk %}">Izoh va belgilashlar</a>
+    </div>
+    {% if request.user.is_authenticated %}
+      {% if progress %}<p><a class="btn light" href="#line-{{ progress.line }}">Oxirgi o‘qilgan joy: {{ progress.line }}-qatorga davom etish</a></p>{% endif %}
+      <form class="progress-form" method="post" action="{% url 'save_reading_progress' work.pk %}">
+        {% csrf_token %}
+        <label>O‘qish joyini saqlash (qator 1–{{ lines_count }})
+          <input type="number" name="line" min="1" max="{{ text_line_count }}" value="{{ progress.line|default:1 }}" required>
+        </label>
+        <button class="btn light" type="submit">Joyni saqlash</button>
+      </form>
+    {% endif %}
+    {% if info.about %}<p class="about-text">{{ info.about }}</p>{% endif %}
+    {% if info.themes %}<div class="chips">{% for t in info.themes %}<span class="chip static">{{ t }}</span>{% endfor %}</div>{% endif %}
+    {% if token_total %}
+    <div class="mini-stats">
+      <div><b>{{ token_total|spaced }}</b><span>jami söz</span></div>
+      <div><b>{{ unique_forms|spaced }}</b><span>takrorlanmas şakl</span></div>
+      <div><b>{{ lines_count|spaced }}</b><span>abzas / misra</span></div>
+      <div><b>{{ avg_len }}</b><span>söz uzunligi (harf)</span></div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% if info.facts %}<div class="card facts-box"><h3 style="margin-top:0">Bilasizmi?</h3><ul class="plain">{% for f in info.facts %}<li>{{ f }}</li>{% endfor %}</ul></div>{% endif %}
+{% if pos_stats %}
+<div class="chart-box">
+  <div class="work-head"><h3 style="margin-top:0">Til statistikasi — söz turkumlari</h3>
+    <button class="btn light" onclick="downloadChart('posChart','{{ work.pk }}-turkumlar')">Yuklaş</button></div>
+  <canvas id="posChart"></canvas>
+  <table style="margin-top:18px"><tr><th>Söz turkumi</th><th>Soni</th><th>Foizda</th></tr>
+  {% for r in pos_stats %}<tr><td>{{ r.name }}</td><td>{{ r.count }}</td><td>{{ r.pct|pct }}</td></tr>{% endfor %}</table>
+  <p class="line-note">Jami söz: {{ token_total }}; takrorlanmas şakllar: {{ unique_forms }}</p>
+</div>
+{% endif %}
+{% if top_words %}
+<div class="chart-box"><h3 style="margin-top:0">Asarda eng köp uçraydigan sözlar</h3>
+  <div class="chips">{% for w in top_words %}<a class="chip" href="{% url 'concordance' %}?q={{ w.form|urlencode }}&amp;mode=exact">{{ w.form }} <b>{{ w.c }}</b></a>{% endfor %}</div></div>
+{% endif %}
+<h2>Matn</h2>
+<div class="work-text">
+{% for line in lines %}<div class="line{% if forloop.counter in highlighted_lines %} highlighted-line{% endif %}" id="line-{{ forloop.counter }}">{{ line|linkify_line }}{% if forloop.counter in highlighted_lines %}<span class="highlight-label">Belgilangan</span>{% endif %}</div>
+{% empty %}<p class="empty">Bu asar matni hali kiritilmagan.</p>{% endfor %}
+</div>
+<p class="line-note">Qöşilgan sana: {{ work.created_at|date:"d.m.Y" }} · Sönggi yangilaniş: {{ work.updated_at|date:"d.m.Y" }}</p>
+
+<section class="card review-section">
+  <h2>O‘quvchilar bahosi va sharhlari</h2>
+  {% if review_average %}<p>O‘rtacha baho: <strong>{{ review_average|floatformat:1 }}/5</strong> ({{ review_count }} ta tasdiqlangan sharh)</p>
+  {% else %}<p>Hozircha tasdiqlangan sharh yo‘q.</p>{% endif %}
+  {% if request.user.is_authenticated %}
+    {% if user_review and user_review.status == "pending" %}<p>Sharhingiz admin tasdig‘ini kutmoqda.</p>{% endif %}
+    <form method="post" action="{% url 'submit_review' work.pk %}">
+      {% csrf_token %}
+      <label>Baho
+        <select name="rating" required>
+          {% for value in "12345" %}<option value="{{ value }}" {% if user_review and user_review.rating|stringformat:"s" == value %}selected{% endif %}>{{ value }}/5</option>{% endfor %}
+        </select>
+      </label>
+      <label>Sharh<textarea name="body" maxlength="2000" rows="3" required>{% if user_review %}{{ user_review.body }}{% endif %}</textarea></label>
+      <button class="btn" type="submit">Sharhni yuborish</button>
+    </form>
+  {% else %}<p><a href="{% url 'login' %}">Sharh qoldirish uchun tizimga kiring.</a></p>{% endif %}
+  {% for review in reviews %}
+    <article class="review-item"><strong>{{ review.user.username }}</strong> · {{ review.rating }}/5
+      <p>{{ review.body }}</p><small>{{ review.created_at|date:"d.m.Y" }}</small>
+    </article>
+  {% endfor %}
+</section>
+
+<div class="modal-bg" id="info" onclick="if(event.target===this)this.classList.remove('show')"><div class="modal">
+  <div class="modal-top"><h3>Asar haqida ma'lumot</h3><button class="close" onclick="document.getElementById('info').classList.remove('show')">×</button></div>
+  <table>
+    <tr><th>Muallif:</th><td>Ğafur Ğulom</td></tr>
+    <tr><th>Yaşagan yillari:</th><td>1903—1966</td></tr>
+    <tr><th>Asar nomi:</th><td>{{ work.title }}</td></tr>
+    <tr><th>Yozilgan yili:</th><td>{% if info.year_note %}{{ info.year_note }}{% elif work.year %}{{ work.year }}{% else %}Sanasi körsatilmagan{% endif %}</td></tr>
+    {% if work.year and info.year_note %}<tr><th>Korpusdagi sana:</th><td>{{ work.year }}</td></tr>{% endif %}
+    <tr><th>Janri:</th><td>{{ work.genre }}</td></tr>
+    {% if work.collection %}<tr><th>Töplam:</th><td>{{ work.collection }}</td></tr>{% endif %}
+  </table>
+</div></div>
+{% endblock %}
+{% block scripts %}
+{% if pos_stats %}
+{{ pos_stats|json_script:"pos-data" }}
+<script src="{% static 'corpus/js/chart.umd.js' %}"></script>
+<script src="{% static 'corpus/js/charts.js' %}"></script>
+<script>
+var d = JSON.parse(document.getElementById('pos-data').textContent);
+new Chart(document.getElementById('posChart'), {type:'bar',
+  data:{labels:d.map(x=>x.name),datasets:[{label:"Sözlar soni",data:d.map(x=>x.count),backgroundColor:PALETTE}]},
+  options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+</script>
+{% endif %}
+{% endblock %}

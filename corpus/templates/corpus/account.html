@@ -1,0 +1,26 @@
+{% extends "corpus/base.html" %}
+{% block title %}Shaxsiy kabinet — Ğafur Ğulom korpusi{% endblock %}
+{% block content %}
+<h1 class="page-title">Shaxsiy kabinet</h1>
+<p>Foydalanuvchi: <strong>{{ request.user.username }}</strong></p>
+<section class="card"><h2>Saqlangan asarlar</h2>
+  {% for item in favorites %}<p><a href="{{ item.work.get_absolute_url }}">{{ item.work.title }}</a> — {{ item.work.genre }}</p>
+  {% empty %}<p class="empty">Hozircha saqlangan asar yo‘q.</p>{% endfor %}
+</section>
+<section class="card"><h2>So‘nggi qidiruvlar</h2>
+  {% for item in searches %}<p><a href="{% url 'concordance' %}?q={{ item.query|urlencode }}">{{ item.query }}</a> <small>{{ item.mode }} · {{ item.created_at|date:"d.m.Y H:i" }}</small></p>
+  {% empty %}<p class="empty">Qidiruv tarixi bo‘sh.</p>{% endfor %}
+</section>
+<section class="card"><h2>Viktorina natijalari</h2>
+  {% for item in attempts %}<p>{{ item.score }}/{{ item.total }} — {{ item.created_at|date:"d.m.Y H:i" }}</p>
+  {% empty %}<p class="empty">Hali natija yo‘q.</p>{% endfor %}
+</section>
+<section class="card"><h2>O‘qishni davom ettirish</h2>
+  {% for item in progress_items %}<p><a href="{{ item.work.get_absolute_url }}#line-{{ item.line }}">{{ item.work.title }} — {{ item.line }}-qator</a></p>
+  {% empty %}<p class="empty">Hozircha o‘qish joyi saqlanmagan.</p>{% endfor %}
+</section>
+<section class="card"><h2>Sizga tavsiya qilinadi</h2>
+  {% for work in recommendations %}<p><a href="{{ work.get_absolute_url }}">{{ work.title }}</a> — {{ work.genre }} · {{ work.token_count }} token</p>
+  {% empty %}<p class="empty">Tavsiya qilish uchun boshqa asar topilmadi.</p>{% endfor %}
+</section>
+{% endblock %}

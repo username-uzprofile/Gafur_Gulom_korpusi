@@ -1,0 +1,25 @@
+{% extends "corpus/base.html" %}
+{% block title %}Viktorina — Ğafur Ğulom korpusi{% endblock %}
+{% block content %}
+<h1 class="page-title">Asarlar bo‘yicha viktorina</h1>
+{% if submitted %}
+  <section class="card"><h2>Natija: {{ result.score }}/{{ result.total }}</h2>
+  <p>Natija akkauntingizga saqlandi. Batafsil tarix shaxsiy kabinetda ko‘rinadi.</p>
+  <a class="btn" href="{% url 'quiz' %}">Yangi test</a></section>
+{% elif not available %}
+  <p class="card">Viktorina tuzish uchun matni kiritilgan kamida ikkita asar kerak.</p>
+{% else %}
+  <p>Har bir parchaga mos asar nomini tanlang. Savollar korpusdagi matnlardan tuziladi.</p>
+  <form method="post">{% csrf_token %}
+  {% for question in questions %}
+    <section class="card"><h3>{{ forloop.counter }}. Qaysi asardan olingan?</h3>
+      <blockquote>{{ question.excerpt }}</blockquote>
+      {% for choice in question.choices %}
+        <label><input type="radio" name="answer_{{ question.id }}" value="{{ choice.id }}" required> {{ choice.title }}</label><br>
+      {% endfor %}
+    </section>
+  {% endfor %}
+  <button class="btn" type="submit">Natijani tekshirish</button>
+  </form>
+{% endif %}
+{% endblock %}

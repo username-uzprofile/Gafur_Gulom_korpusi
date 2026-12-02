@@ -1,0 +1,47 @@
+{% extends "corpus/base.html" %}
+{% block title %}Galereya — Ğafur Ğulom korpusi{% endblock %}
+{% block content %}
+<h1 class="page-title">Galereya</h1>
+<p class="line-note">Portret, illyustratsiyalar va asarlarning avtomatik muqovalari. Öz suratlaringizni <code>corpus/static/corpus/img/gallery/</code> papkasiga tashlasangiz, ular bu yerda avtomatik çiqadi.</p>
+<div class="filter-tabs" id="tabs">
+  <button class="tab active" data-k="">Hammasi</button>
+  <button class="tab" data-k="Foto">Foto</button>
+  <button class="tab" data-k="Illyustratsiya">Illyustratsiyalar</button>
+  <button class="tab" data-k="Muqova">Muqovalar</button>
+</div>
+<div class="gallery" id="gallery">
+{% for it in items %}
+  <figure class="g-item" data-k="{{ it.kind }}" data-src="{{ it.src }}" data-title="{{ it.title }}" data-cap="{{ it.caption }}">
+    <img src="{{ it.src }}" alt="{{ it.title }}" loading="lazy">
+    <figcaption><b>{{ it.title }}</b><span>{{ it.caption }}</span></figcaption>
+  </figure>
+{% endfor %}
+</div>
+
+<div class="lightbox" id="lb"><button class="lb-close" aria-label="Yopiş">×</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure></div>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  var items = document.querySelectorAll('.g-item'), lb = document.getElementById('lb');
+  document.querySelectorAll('.tab').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('active');});
+      b.classList.add('active');
+      var k = b.getAttribute('data-k');
+      items.forEach(function(it){ it.style.display = (!k || it.getAttribute('data-k') === k) ? '' : 'none'; });
+    });
+  });
+  items.forEach(function(it){
+    it.addEventListener('click', function(){
+      document.getElementById('lb-img').src = it.getAttribute('data-src');
+      document.getElementById('lb-cap').textContent = it.getAttribute('data-title') + ' — ' + it.getAttribute('data-cap');
+      lb.classList.add('show');
+    });
+  });
+  lb.addEventListener('click', function(e){ if(e.target === lb || e.target.className === 'lb-close') lb.classList.remove('show'); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') lb.classList.remove('show'); });
+})();
+</script>
+{% endblock %}

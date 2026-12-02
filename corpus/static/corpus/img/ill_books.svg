@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Kitoblar va qalam illyustratsiyasi">
+<rect width="800" height="500" fill="#f3e9d8"/>
+<rect y="395" width="800" height="105" fill="#8a5a36"/>
+<rect y="395" width="800" height="6" fill="#6c4528"/>
+<!-- kitoblar -->
+<g>
+<rect x="230" y="330" width="340" height="62" rx="4" fill="#1d3557"/><rect x="230" y="330" width="340" height="10" fill="#f2c14e" fill-opacity=".8"/>
+<rect x="250" y="268" width="300" height="60" rx="4" fill="#7a2e1d"/><rect x="250" y="268" width="300" height="10" fill="#f2c14e" fill-opacity=".8"/>
+<rect x="270" y="208" width="260" height="58" rx="4" fill="#1f4d3a"/><rect x="270" y="208" width="260" height="10" fill="#f2c14e" fill-opacity=".8"/>
+<g fill="#f6efe2"><rect x="560" y="334" width="14" height="54"/><rect x="540" y="272" width="14" height="52"/><rect x="520" y="212" width="14" height="50"/></g>
+</g>
+<!-- ochiq kitob -->
+<g transform="translate(400 190)"><path d="M0 0 Q-70 -28 -150 -6 V-96 Q-70 -120 0 -92 Z" fill="#fffaf0" stroke="#bda98a" stroke-width="2"/><path d="M0 0 Q70 -28 150 -6 V-96 Q70 -120 0 -92 Z" fill="#fffaf0" stroke="#bda98a" stroke-width="2"/>
+<g stroke="#bda98a" stroke-width="2"><path d="M-130 -76 Q-70 -92 -14 -72"/><path d="M-130 -58 Q-70 -74 -14 -54"/><path d="M-130 -40 Q-70 -56 -14 -36"/><path d="M130 -76 Q70 -92 14 -72"/><path d="M130 -58 Q70 -74 14 -54"/></g></g>
+<!-- siyohdon va qalam -->
+<g><rect x="610" y="340" width="70" height="52" rx="10" fill="#263238"/><rect x="630" y="322" width="30" height="20" fill="#455a64"/><ellipse cx="645" cy="322" rx="15" ry="5" fill="#263238"/></g>
+<g stroke-linecap="round"><line x1="650" y1="318" x2="735" y2="150" stroke="#e9c46a" stroke-width="9"/><line x1="650" y1="318" x2="660" y2="296" stroke="#263238" stroke-width="9"/></g>
+<path d="M735 150 q10 -26 25 -40 q-4 24 -25 40 z" fill="#f4f1de" stroke="#bda98a" stroke-width="2"/>
+<!-- şam -->
+<g><rect x="90" y="300" width="34" height="92" fill="#e9d8a6"/><rect x="85" y="388" width="44" height="8" fill="#b08968"/><path d="M107 300 q-12 -20 0 -40 q12 20 0 40 z" fill="#f4a261"/><path d="M107 292 q-5 -12 0 -22 q5 10 0 22 z" fill="#ffd98e"/></g>
+</svg>

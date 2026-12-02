@@ -1,0 +1,64 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Ğafur Ğulom korpusi{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'corpus/css/style.css' %}">
+<link rel="stylesheet" href="{% static 'corpus/css/reference-inspired.css' %}">
+{% block head %}{% endblock %}
+</head>
+<body>
+<header class="nav"><div class="nav-in">
+  <a class="brand" href="{% url 'home' %}">Ğafur Ğulom korpusi</a>
+  <button class="burger" aria-label="Menyu" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
+  <nav class="menu">
+  {% with n=request.resolver_match.url_name %}
+    <a href="{% url 'home' %}" class="{% if n == 'home' %}active{% endif %}">Asosiy</a>
+    <a href="{% url 'about' %}" class="{% if n == 'about' %}active{% endif %}">Haqida</a>
+    <a href="{% url 'concordance' %}" class="{% if n == 'concordance' %}active{% endif %}">Konkordans</a>
+    <a href="{% url 'advanced_search' %}" class="{% if n == 'advanced_search' %}active{% endif %}">Kengaytirilgan qidiruv</a>
+    <a href="{% url 'works' %}" class="{% if n == 'works' or n == 'work_detail' %}active{% endif %}">Asarlar</a>
+    <a href="{% url 'lemmalar' %}" class="{% if n == 'lemmalar' %}active{% endif %}">Lemmalar</a>
+    <a href="{% url 'language_stats' %}" class="{% if n == 'language_stats' or n == 'language_stats_work' %}active{% endif %}">Til statistikasi</a>
+    <details class="nav-more" {% if n == 'author' or n == 'gallery' or n == 'analytics' or n == 'text_analysis' or n == 'quiz' or n == 'account_dashboard' or n == 'login' or n == 'register' %}open{% endif %}>
+      <summary>Qo‘shimcha</summary>
+      <div class="nav-more-menu">
+        <a href="{% url 'author' %}">Muallif</a>
+        <a href="{% url 'gallery' %}">Galereya</a>
+        <a href="{% url 'analytics' %}">Korpus tahlillari</a>
+        <a href="{% url 'text_analysis' %}">Matn tahlili</a>
+        <a href="{% url 'quiz' %}">Viktorina</a>
+    {% if request.user.is_authenticated %}
+        <a href="{% url 'account_dashboard' %}">Shaxsiy kabinet</a>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Chiqish</button></form>
+    {% else %}
+        <a href="{% url 'login' %}">Kirish</a>
+        <a href="{% url 'register' %}">Ro‘yxatdan o‘tish</a>
+    {% endif %}
+        <a href="{% url 'api_works' %}">JSON API</a>
+      </div>
+    </details>
+  {% endwith %}
+  </nav>
+</div></header>
+<main class="container">
+  {% if messages %}<div class="messages">{% for message in messages %}<p class="card">{{ message }}</p>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  <div class="foot-in">
+    <div><h3>Ğafur Ğulom</h3><p>Özbek şoiri va yozuvçisi, Özbekiston xalq şoiri</p></div>
+    <div><h3>Asosiy sahifalar</h3><ul>
+      <li><a href="{% url 'home' %}">Asosiy sahifa</a></li>
+      <li><a href="{% url 'author' %}">Muallif haqida</a></li>
+      <li><a href="{% url 'gallery' %}">Galereya</a></li>
+      <li><a href="{% url 'about' %}">Loyiha haqida</a></li>
+      <li><a href="{% url 'works' %}">Asarlar</a></li>
+      <li><a href="{% url 'concordance' %}">Konkordans</a></li></ul></div>
+    <div><h3>Loyiha</h3><p>Ğafur Ğulom ijodiy merosini lingvistik örganiş uçun elektron korpus.</p></div>
+  </div>
+  <div class="copy">© 2026 Ğafur Ğulom korpusi. Barça huquqlar himoyalangan.</div>
+</footer>
+{% block scripts %}{% endblock %}
+</body></html>

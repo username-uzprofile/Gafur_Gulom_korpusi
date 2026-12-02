@@ -1,0 +1,78 @@
+{% extends "corpus/base.html" %}{% load static corpus_extras %}
+{% block content %}
+<section class="hero hero-orn">
+  <img src="{% static 'corpus/img/portrait.png' %}" alt="Ğafur Ğulom portreti">
+  <div>
+    <span class="eyebrow">Elektron korpus</span>
+    <h1>Ğafur Ğulom</h1>
+    <h2>1903–1966</h2>
+    <p>Özbek adabiyotining yirik şoiri va yozuvçisi, nasr va şe’riyatda samarali ijod qilgan adib. Uşbu elektron korpus uning asarlarini lingvistik jihatdan örganiş uçun möljallangan.</p>
+    <div class="hero-btns">
+      <a class="btn" href="{% url 'author' %}">Muallif haqida</a>
+      <a class="btn light" href="{% url 'concordance' %}">Konkordans</a>
+      <a class="btn light" href="{% url 'gallery' %}">Galereya</a>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="stat"><div class="num">{{ works_count }}</div><div class="lbl">asar</div></div>
+  <div class="stat"><div class="num">{{ tokens_total|spaced }}</div><div class="lbl">jami söz</div></div>
+  <div class="stat"><div class="num">{{ unique_total|spaced }}</div><div class="lbl">takrorlanmas şakl</div></div>
+  <div class="stat"><div class="num">{{ lemmas_total|spaced }}</div><div class="lbl">lemma</div></div>
+</section>
+
+{% if quote %}
+<blockquote class="quote">
+  <span class="q-mark">“</span>
+  <p>{{ quote.text }}</p>
+  <div class="q-src">Kunning iqtibosi — «{{ quote.work.title }}» · <a href="{{ quote.work.get_absolute_url }}#line-{{ quote.line }}">matnda köriş</a></div>
+</blockquote>
+{% endif %}
+
+<h2 class="section-title">Korpus asarlari</h2>
+<div class="grid3">
+{% for w in latest %}
+  <a class="wcard" href="{{ w.get_absolute_url }}">
+    <img class="wcover" src="{% url 'work_cover' w.pk %}" alt="«{{ w.title }}» muqovasi" loading="lazy">
+    <div><h3>{{ w.title }}</h3>
+      <span class="badge">{{ w.genre }}</span>{% if w.year %}<span class="year">{{ w.year }}</span>{% endif %}
+      {% if not w.text %}<div style="margin-top:10px"><span class="badge warn">Matn kiritilmagan</span></div>{% endif %}</div>
+  </a>
+{% empty %}<p class="empty">Asarlar hali kiritilmagan.</p>{% endfor %}
+</div>
+
+{% if top_words %}
+<h2 class="section-title">Eng köp uçraydigan sözlar</h2>
+<div class="chart-box">
+  <div class="work-head"><h3 style="margin-top:0">Barça asarlar böyiça (4 harfdan uzun şakllar)</h3>
+    <button class="btn light" onclick="downloadChart('topChart','eng-kop-sozlar')">Yuklaş</button></div>
+  <canvas id="topChart" height="110"></canvas>
+  <div class="chips">{% for w in top_words %}<a class="chip" href="{% url 'concordance' %}?q={{ w.form|urlencode }}&amp;mode=exact">{{ w.form }} <b>{{ w.c }}</b></a>{% endfor %}</div>
+</div>
+{% endif %}
+
+<h2 class="section-title">Hayot yöli</h2>
+<div class="tl-mini">
+{% for t in timeline %}<div class="tl-pill"><b>{{ t.0 }}</b><span>{{ t.1 }}</span></div>{% endfor %}
+</div>
+<p style="text-align:center"><a class="btn light" href="{% url 'author' %}">Töliq tarjimai hol</a></p>
+
+<h2 class="section-title">Janrlar</h2>
+<ul class="genres">{% for g in genres %}<li>{{ g.name }}</li>{% endfor %}</ul>
+{% endblock %}
+{% block scripts %}
+{% if top_words %}
+{{ top_words|json_script:"top-data" }}
+<script src="{% static 'corpus/js/chart.umd.js' %}"></script>
+<script src="{% static 'corpus/js/charts.js' %}"></script>
+<script>
+var td = JSON.parse(document.getElementById('top-data').textContent);
+new Chart(document.getElementById('topChart'), {type:'bar',
+  data:{labels:td.map(function(x){return x.form;}),datasets:[{label:"Neça marta uçragan",data:td.map(function(x){return x.c;}),backgroundColor:PALETTE}]},
+  options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}},
+    onClick:function(e,els){ if(els.length){ location.href='{% url "concordance" %}?mode=exact&q='+encodeURIComponent(td[els[0].index].form); } },
+    onHover:function(e,els){ e.native.target.style.cursor = els.length ? 'pointer' : 'default'; }}});
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "corpus/base.html" %}
+{% block title %}Asarlar — Ğafur Ğulom korpusi{% endblock %}
+{% block content %}
+<h1 class="page-title">Asarlar</h1>
+<form class="filters" method="get">
+  <label>Janr<select name="genre"><option value="">---------</option>
+    {% for g in genres %}<option value="{{ g.pk }}" {% if request.GET.genre == g.pk|stringformat:"s" %}selected{% endif %}>{{ g.name }}</option>{% endfor %}</select></label>
+  <label>Asar nomi<input name="title" value="{{ request.GET.title }}"></label>
+  <label>Yozilgan yili<input name="year" type="number" value="{{ request.GET.year }}"></label>
+  <button class="btn">Qidiriş</button>
+</form>
+<div class="grid3">
+{% for w in page %}
+  <a class="wcard" href="{{ w.get_absolute_url }}">
+    <img class="wcover" src="{% url 'work_cover' w.pk %}" alt="«{{ w.title }}» muqovasi" loading="lazy">
+    <div><h3>{{ w.title }}</h3>
+      <span class="badge">{{ w.genre }}</span>{% if w.year %}<span class="year">{{ w.year }}</span>{% endif %}
+      {% if not w.text %}<div style="margin-top:10px"><span class="badge warn">Matn kiritilmagan</span></div>{% endif %}</div>
+  </a>
+{% empty %}<p class="empty" style="grid-column:1/-1">Heç narsa topilmadi.</p>{% endfor %}
+</div>
+{% include "corpus/_pager.html" %}
+{% endblock %}

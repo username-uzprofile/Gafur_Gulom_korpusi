@@ -1,0 +1,15 @@
+{% extends "corpus/base.html" %}{% load static corpus_extras %}
+{% block title %}Til statistikasi — Ğafur Ğulom korpusi{% endblock %}
+{% block content %}
+<h1 class="page-title">Umumiy til statistikasi</h1>
+<p><b>Jami lemmalar soni:</b> {{ total }}</p>
+<h2 id="asar-stat" style="margin-top:34px">Asarlar</h2>
+<p class="line-note">Asarning til statistikasini köriş uçun uni tanlang.</p>
+<div class="grid3">
+{% for w in works_list %}
+  <a class="work-card" href="{% url 'language_stats_work' w.pk %}"><h3>{{ w.title }}</h3>
+    <span class="badge">{{ w.genre }}</span>{% if w.year %}<span class="year">{{ w.year }}</span>{% endif %}
+    {% if not w.text %}<div style="margin-top:10px"><span class="badge warn">Matn kiritilmagan</span></div>{% endif %}</a>
+{% empty %}<p class="empty" style="grid-column:1/-1">Asarlar hali kiritilmagan.</p>{% endfor %}
+</div>
+{% endblock %}

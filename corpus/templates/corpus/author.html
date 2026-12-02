@@ -1,0 +1,45 @@
+{% extends "corpus/base.html" %}{% load static %}
+{% block title %}Muallif — Ğafur Ğulom korpusi{% endblock %}
+{% block content %}
+<h1 class="page-title">Ğafur Ğulom — hayoti va ijodi</h1>
+
+<section class="author-top">
+  <figure class="portrait-fig">
+    <img src="{% static 'corpus/img/portrait.png' %}" alt="Ğafur Ğulom portreti">
+    <figcaption>Ğafur Ğulom (1903–1966)</figcaption>
+  </figure>
+  <div class="card">
+    <h2 style="margin-top:0">Qisqaça ma’lumot</h2>
+    <dl class="facts">
+      {% for k, v in facts %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+    </dl>
+  </div>
+</section>
+
+<h2 class="section-title">Hayot yöli</h2>
+<ol class="timeline">
+{% for mark, title, text in timeline %}
+  <li><span class="tl-dot"></span><div class="tl-card"><span class="tl-year">{{ mark }}</span><h3>{{ title }}</h3><p>{{ text }}</p></div></li>
+{% endfor %}
+</ol>
+
+<h2 class="section-title">Asosiy asarlari</h2>
+<div class="grid2 groups">
+{% for name, items in groups %}
+  <div class="card"><h3 style="margin-top:0">{{ name }}</h3>
+    <ul class="plain">{% for it in items %}<li>{{ it }}</li>{% endfor %}</ul></div>
+{% endfor %}
+</div>
+
+<h2 class="section-title">Korpusdagi asarlar</h2>
+<div class="grid3">
+{% for w in works %}
+  <a class="wcard" href="{{ w.get_absolute_url }}">
+    <img class="wcover" src="{% url 'work_cover' w.pk %}" alt="«{{ w.title }}» muqovasi" loading="lazy">
+    <div><h3>{{ w.title }}</h3><span class="badge">{{ w.genre }}</span></div>
+  </a>
+{% empty %}<p class="empty" style="grid-column:1/-1">Asarlar hali kiritilmagan.</p>{% endfor %}
+</div>
+
+<p class="line-note" style="margin-top:34px">Ma’lumotlar ochiq manbalardan (Vikipediya, Kun.uz, Yuz.uz, Ziyouz) yiğilgan. Ilmiy işda foydalanişdan oldin ularni asosiy manbalar bilan taqqoslab köring.</p>
+{% endblock %}

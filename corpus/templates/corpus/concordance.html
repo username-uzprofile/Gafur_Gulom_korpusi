@@ -1,0 +1,228 @@
+{% extends "corpus/base.html" %}
+
+{% block title %}
+Konkordans — Halima Xudoyberdiyeva korpusi
+{% endblock %}
+
+
+{% block content %}
+
+<h1 class="page-title">
+    Konkordans qidiruv
+</h1>
+
+
+<!-- =====================================================
+     QIDIRUV FORMASI
+===================================================== -->
+
+<form class="filters concordance-filter" method="get">
+
+    <label style="flex:2">
+
+        Söz qidiriş
+
+        <input
+            type="text"
+            name="q"
+            value="{{ q }}"
+            placeholder="masalan: hamma"
+            autocomplete="off"
+        >
+
+    </label>
+
+
+    <label>
+
+        Qidiruv turi
+
+        <select name="mode">
+
+            <option
+                value="lemma"
+                {% if mode == "lemma" %}
+                    selected
+                {% endif %}
+            >
+                Asos söz (barça şakllari)
+            </option>
+
+
+            <option
+                value="exact"
+                {% if mode == "exact" %}
+                    selected
+                {% endif %}
+            >
+                Aniq yozilişi
+            </option>
+
+
+            <option
+                value="prefix"
+                {% if mode == "prefix" %}
+                    selected
+                {% endif %}
+            >
+                Söz boşlanişi
+            </option>
+
+
+            <option
+                value="contains"
+                {% if mode == "contains" %}
+                    selected
+                {% endif %}
+            >
+                Sözning istalgan qismi
+            </option>
+
+        </select>
+
+    </label>
+
+
+    <label>
+
+        Janr
+
+        <select name="genre">
+
+            <option value="">
+                Barça janrlar
+            </option>
+
+
+            {% for g in genres %}
+
+                <option
+                    value="{{ g.pk }}"
+                    {% if genre == g.pk|stringformat:"s" %}
+                        selected
+                    {% endif %}
+                >
+                    {{ g.name }}
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+    </label>
+
+
+    <button
+        class="btn"
+        type="submit"
+    >
+        Qidiriş
+    </button>
+
+</form>
+
+
+<!-- =====================================================
+     QIDIRUV NATIJALARI
+===================================================== -->
+
+{% if searched %}
+
+    {% for h in hits %}
+
+        <div class="concordance-result">
+
+
+            <!-- ASAR NOMI -->
+
+            <div class="concordance-meta">
+
+                <a
+                    href="{{ h.work.get_absolute_url }}#line-{{ h.line }}"
+                    class="work-name"
+                >
+                    {{ h.work.title }}
+                </a>
+
+
+                {% if mode == "lemma" %}
+
+                    <span class="result-badge">{{ h.forms|join:", " }}</span>
+
+                {% endif %}
+
+
+                {% if h.work.genre %}
+
+                    <span class="result-badge">
+
+                        {{ h.work.genre }}
+
+                    </span>
+
+                {% endif %}
+
+
+                {% if h.work.year %}
+
+                    <span class="result-year">
+
+                        {{ h.work.year }}
+
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- TÖLIQ GAP -->
+
+            <div class="full-sentence">
+
+                {{ h.html }}
+
+            </div>
+
+
+            <!-- QATOR -->
+
+            <div class="line-info">
+
+                {% if h.line_from == h.line_to %}
+                    {{ h.line_from }}-qator
+                {% else %}
+                    {{ h.line_from }}–{{ h.line_to }}-qatorlar
+                {% endif %}
+
+            </div>
+
+
+        </div>
+
+
+    {% empty %}
+
+        <div class="empty concordance-empty">
+
+            <h3>
+                Heç narsa topilmadi
+            </h3>
+
+            <p>
+                Boşqa söz bilan qayta urinib köring.
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+
+    <!-- SAHIFALAŞ -->
+
+    {% include "corpus/_pager.html" %}
+
+
+{% endif %}
+
+{% endblock %}

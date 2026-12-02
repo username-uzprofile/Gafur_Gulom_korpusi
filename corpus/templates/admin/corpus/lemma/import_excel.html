@@ -1,0 +1,28 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Boş sahifa</a> &rsaquo;
+  <a href="{% url 'admin:app_list' app_label=opts.app_label %}">{{ opts.app_config.verbose_name }}</a> &rsaquo;
+  <a href="{% url 'admin:corpus_lemma_changelist' %}">{{ opts.verbose_name_plural|capfirst }}</a> &rsaquo;
+  Exceldan import
+</div>
+{% endblock %}
+{% block content %}
+<div id="content-main">
+  <p>Lemma bazasi <b>faqat bitta manbadan</b> olinadi: serverdagi <b>data/{{ source_name }}</b> fayli («Lemmalar» varaği).
+     Boşqa fayl yuklab bölmaydi.</p>
+  <p><b>Baza şu fayl bilan tenglaştiriladi</b>: faylda yöq lemmalar öçiriladi, eski variantlar yangilanadi.
+     Bitta harfli «Ot» yozuvlar (a, i, m ...) ötkazib yuboriladi.</p>
+  {% if source_exists %}
+  <form method="post">
+    {% csrf_token %}
+    <div class="submit-row" style="text-align:left">
+      <input type="submit" class="default" value="{{ source_name }} bilan yangilaş">
+      <a href="{% url 'admin:corpus_lemma_changelist' %}" class="closelink">Bekor qiliş</a>
+    </div>
+  </form>
+  {% else %}
+  <p class="errornote">data/{{ source_name }} fayli topilmadi.</p>
+  {% endif %}
+</div>
+{% endblock %}

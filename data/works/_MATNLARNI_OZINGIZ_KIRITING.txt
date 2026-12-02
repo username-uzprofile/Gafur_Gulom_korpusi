@@ -1,0 +1,8 @@
+G‘afur G‘ulom korpusi — asar matnlarini shu papkaga TXT formatida joylashtiring.
+
+Fayl nomlari:
+Shum_bola.txt
+Afandi_o‘lmaydigan_bo‘ldi.txt
+Mening_o‘g‘rigina_bolam.txt
+
+Har bir asar matnini o‘zingiz kiriting. So‘ng import_works buyrug‘ini ishga tushiring yoki admin paneldan asar matnini saqlang.

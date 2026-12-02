@@ -1,0 +1,9 @@
+{% extends "corpus/base.html" %}
+{% block title %}Ro‘yxatdan o‘tish — Ğafur Ğulom korpusi{% endblock %}
+{% block content %}
+<h1 class="page-title">Yangi akkaunt</h1>
+<form class="card" method="post">{% csrf_token %}
+  {{ form.as_p }}
+  <button class="btn" type="submit">Ro‘yxatdan o‘tish</button>
+</form>
+{% endblock %}

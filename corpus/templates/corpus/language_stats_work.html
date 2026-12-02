@@ -1,0 +1,60 @@
+{% extends "corpus/base.html" %}{% load static corpus_extras %}
+{% block title %}{{ work.title }} — til statistikasi — Ğafur Ğulom korpusi{% endblock %}
+{% block content %}
+<p><a href="{% url 'language_stats' %}#asar-stat">← Til statistikasiga qaytiş</a></p>
+<h1 class="page-title">«{{ work.title }}» — til statistikasi</h1>
+<p><span class="badge">{{ work.genre }}</span>{% if work.year %} <span class="year">{{ work.year }}</span>{% endif %}</p>
+
+{% if token_total %}
+<p><b>Jami söz:</b> {{ token_total }} &nbsp;·&nbsp; <b>Takrorlanmas şakllar:</b> {{ unique_forms }}</p>
+
+<div>
+  <div class="chart-box">
+    <div class="work-head"><h3 style="margin-top:0">Söz turkumlari</h3>
+      <button class="btn light" onclick="downloadChart('posChart','{{ work.pk }}-turkumlar')">Yuklaş</button></div>
+    <canvas id="posChart"></canvas>
+    <table style="margin-top:18px"><tr><th>Söz turkumi</th><th>Soni</th><th>Foizda</th></tr>
+    {% for r in pos_stats %}<tr{% if selected_pos and selected_pos.name == r.name %} class="pos-active"{% endif %}><td><a href="?pos={{ r.name|urlencode }}#soz-royxati">{{ r.name }}</a></td><td>{{ r.count }}</td><td>{{ r.pct|pct }}</td></tr>{% endfor %}</table>
+    <p class="line-note">Sözlarini köriş uçun turkum nomini yoki grafikdagi ustunni bosing.</p>
+  </div>
+</div>
+
+{% if selected_pos %}
+<div id="soz-royxati" style="margin-top:30px">
+  <div class="work-head">
+    <h2 style="margin:0">«{{ selected_pos.name }}» turkumidagi sözlar</h2>
+    <a class="btn light" href="{% url 'language_stats_work' work.pk %}">Yopiş</a>
+  </div>
+  <p class="line-note">Jami {{ selected_pos.count }} ta söz, takrorlanmas şakllar: {{ words_page.paginator.count }}. Sözni bossangiz, konkordansda oçiladi.</p>
+  <table>
+    <tr><th>#</th><th>Söz şakli</th><th>Lemma</th><th>Neça marta</th></tr>
+    {% for w in words_page %}<tr>
+      <td>{{ words_page.start_index|add:forloop.counter0 }}</td>
+      <td><a href="{% url 'concordance' %}?q={{ w.form|urlencode }}&amp;mode=exact">{{ w.form }}</a></td>
+      <td>{{ w.lemma__word|default:"—" }}</td>
+      <td>{{ w.c }}</td></tr>{% endfor %}
+  </table>
+  {% include "corpus/_pager.html" with page=words_page anchor="#soz-royxati" %}
+</div>
+{% endif %}
+{% else %}
+<p class="empty">Bu asarning matni hali kiritilmagan, şuning uçun statistika yöq.</p>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if token_total %}
+{{ pos_stats|json_script:"pos-data" }}
+<script src="{% static 'corpus/js/chart.umd.js' %}"></script>
+<script src="{% static 'corpus/js/charts.js' %}"></script>
+<script>
+var pd = JSON.parse(document.getElementById('pos-data').textContent);
+var opts = {plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}};
+var posOpts = Object.assign({}, opts, {
+  onClick: function(e, els){ if(els.length){ location.href = '?pos=' + encodeURIComponent(pd[els[0].index].name) + '#soz-royxati'; } },
+  onHover: function(e, els){ e.native.target.style.cursor = els.length ? 'pointer' : 'default'; }
+});
+new Chart(document.getElementById('posChart'), {type:'bar',
+  data:{labels:pd.map(x=>x.name),datasets:[{label:"Sözlar soni",data:pd.map(x=>x.count),backgroundColor:PALETTE}]},options:posOpts});
+</script>
+{% endif %}
+{% endblock %}
